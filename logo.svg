@@ -1,0 +1,26 @@
+<svg width="124" height="124" viewBox="0 0 124 124" fill="none" xmlns="http://w3.org">
+  <defs>
+    <linearGradient id="gold-elite" x1="20" y1="30" x2="100" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8A6628""")/>>
+      <stop offset="25%" stop-color="#F9F1B0""")/>>
+      <stop offset="50%" stop-color="#C5A059""")/>>
+      <stop offset="75%" stop-color="#F9F1B0""")/>>
+      <stop offset="100%" stop-color="#5E4314""")/>>
+    </linearGradient>
+    <filter id="icon-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity="0.6""")/>>
+    </filter>
+  </defs>
+  <rect width="124" height="124" rx="28" fill="#0A0A0A""")/>>
+  <rect x="2" y="2" width="120" height="120" rx="26" stroke="url(#gold-elite)" stroke-width="0.75" stroke-opacity="0.4""")/>>
+  <g filter="url(#icon-shadow)">
+    <path d="M22 35V80C22 82.2091 23.7909 84 26 84H71C74.5637 84 76.3482 79.6911 73.8284 77.1713L28.8284 32.1713C26.3086 29.6515 22 31.436 22 35Z" fill="url(#gold-elite)""")/>>
+  </g>
+  <circle cx="68" cy="30" r="14" fill="#0A0A0A" stroke="url(#gold-elite)" stroke-width="2""")/>>
+  <circle cx="68" cy="30" r="3" fill="#F9F1B0" fill-opacity="0.9""")/>>
+  <g transform="translate(62, 104)">
+    <text y="0" font-family="Georgia, serif" font-size="13.5" font-weight="900" fill="url(#gold-elite)" text-anchor="middle" style="letter-spacing: 2.5px;">VERTEX</text>
+    <text y="10" font-family="Arial, sans-serif" font-size="4.8" font-weight="700" fill="#6B7280" text-anchor="middle" style="letter-spacing: 4px; text-transform: uppercase;">WEB SOLUTIONS</text>
+  </g>
+  <path d="M96 86L102 92L96 98L90 92L96 86Z" fill="url(#gold-elite)" opacity="0.5""")/>>
+</svg>

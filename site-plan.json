@@ -1,0 +1,113 @@
+{
+  "site_name": "b2b-web-agency",
+  "title": "Premium Web Development Agency",
+  "description": "High-performance B2B website for a premium web development agency",
+  "site_type": "business",
+  "palette_preference": "midnight_gold",
+  "font_pair": {
+    "heading": "Montserrat",
+    "body": "Merriweather"
+  },
+  "pages": [
+    {
+      "name": "index",
+      "title": "Home",
+      "filename": "index.html",
+      "sections": [
+        "hero",
+        "trust_bar",
+        "service_pillars",
+        "stats",
+        "testimonials",
+        "cta"
+      ],
+      "description": "Main landing page"
+    },
+    {
+      "name": "services",
+      "title": "Services",
+      "filename": "services.html",
+      "sections": [
+        "saas_dev",
+        "headless_ecommerce",
+        "benefit_led_descriptions"
+      ],
+      "description": "Detailed service pages"
+    },
+    {
+      "name": "portfolio",
+      "title": "Portfolio",
+      "filename": "portfolio.html",
+      "sections": [
+        "project_gallery",
+        "case_study_template"
+      ],
+      "description": "Project gallery and case studies"
+    },
+    {
+      "name": "resource_hub",
+      "title": "Resource Hub",
+      "filename": "resource_hub.html",
+      "sections": [
+        "blog",
+        "thought_leadership",
+        "technical_guides"
+      ],
+      "description": "Categorized thought leadership and technical guides"
+    },
+    {
+      "name": "contact",
+      "title": "Contact",
+      "filename": "contact.html",
+      "sections": [
+        "multi_step_lead_capture",
+        "embedded_calendar"
+      ],
+      "description": "Contact page with multi-step lead capture and embedded calendar"
+    },
+    {
+      "name": "login",
+      "title": "Login",
+      "filename": "login.html",
+      "sections": [],
+      "description": "Login page"
+    },
+    {
+      "name": "signup",
+      "title": "Signup",
+      "filename": "signup.html",
+      "sections": [],
+      "description": "Signup page"
+    }
+  ],
+  "firebase_features": [
+    "firestore",
+    "auth",
+    "storage",
+    "hosting"
+  ],
+  "firebase_collections": [
+    {
+      "name": "users",
+      "fields": [
+        "uid",
+        "email",
+        "displayName",
+        "createdAt"
+      ]
+    },
+    {
+      "name": "projects",
+      "fields": [
+        "projectId",
+        "projectName",
+        "projectType",
+        "budget",
+        "timeline"
+      ]
+    }
+  ],
+  "has_auth": true,
+  "has_dashboard": true,
+  "has_payment": false
+}

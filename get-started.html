@@ -1,0 +1,2083 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Get Started — NexForge</title>
+    <link rel="icon" href="https://fav.farm/⚡" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,900&family=Merriweather:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const selectedServices = new Set();
+        let selectedBudget = "";
+        let selectedTimeline = "";
+
+        function updateDots(current) {
+          for (let i = 1; i <= 4; i++) {
+            const dot = document.getElementById("dot-" + i);
+            const lbl = document.getElementById("lbl-" + i);
+            const line = document.getElementById("line-" + (i < 4 ? i : 3));
+            if (!dot) continue;
+            dot.classList.remove("active", "done", "pending");
+            if (lbl) lbl.classList.remove("active", "done", "pending");
+            if (i < current) {
+              dot.classList.add("done");
+              dot.innerHTML =
+                '<i class="fa-solid fa-check" style="font-size:0.8rem"></i>';
+              if (lbl) lbl.classList.add("done");
+            } else if (i === current) {
+              dot.classList.add("active");
+              dot.textContent = i;
+              if (lbl) lbl.classList.add("active");
+            } else {
+              dot.classList.add("pending");
+              if (i !== 4) dot.textContent = i;
+              if (lbl) lbl.classList.add("pending");
+            }
+            if (line) line.classList.toggle("done", i < current);
+          }
+        }
+
+        window.toggleService = function (el, val) {
+          if (
+            selectedServices.size >= 3 &&
+            !el.classList.contains("selected")
+          ) {
+            alert("Maximum 3 services. Please deselect one first.");
+            return;
+          }
+          el.classList.toggle("selected");
+          const check = el.querySelector(".check-indicator i");
+          if (el.classList.contains("selected")) {
+            selectedServices.add(val);
+            if (check) check.style.display = "block";
+          } else {
+            selectedServices.delete(val);
+            if (check) check.style.display = "none";
+          }
+        };
+
+        window.selectBudget = function (el, val) {
+          document
+            .querySelectorAll(".budget-option")
+            .forEach((o) => o.classList.remove("selected"));
+          el.classList.add("selected");
+          selectedBudget = val;
+        };
+
+        window.selectTimeline = function (el, val) {
+          document
+            .querySelectorAll(".timeline-option")
+            .forEach((o) => o.classList.remove("selected"));
+          el.classList.add("selected");
+          selectedTimeline = val;
+        };
+
+        window.goStep = function (n) {
+          if (n === 2 && selectedServices.size === 0) {
+            alert("Please select at least one service type.");
+            return;
+          }
+          if (n === 3) {
+            const projectName = document
+              .getElementById("project-name")
+              .value.trim();
+            const projectDesc = document
+              .getElementById("project-desc")
+              .value.trim();
+            if (!projectName) {
+              alert("Please enter your project name/company.");
+              return;
+            }
+            if (!projectDesc) {
+              alert("Please describe your project.");
+              return;
+            }
+            if (!selectedBudget) {
+              alert("Please select your budget range.");
+              return;
+            }
+            if (!selectedTimeline) {
+              alert("Please select your ideal timeline.");
+              return;
+            }
+          }
+
+          for (let i = 1; i <= 3; i++) {
+            const el = document.getElementById("step-" + i);
+            if (el) el.style.display = i === n ? "block" : "none";
+          }
+          updateDots(n);
+          window.scrollTo({
+            top: document.querySelector("nav").offsetHeight + 40,
+            behavior: "smooth",
+          });
+        };
+
+        window.submitForm = function () {
+          const fname = document.getElementById("fname").value.trim();
+          const lname = document.getElementById("lname").value.trim();
+          const email = document.getElementById("email").value.trim();
+
+          if (!fname) {
+            alert("Please enter your first name.");
+            return;
+          }
+          if (!lname) {
+            alert("Please enter your last name.");
+            return;
+          }
+          if (!email || !email.includes("@")) {
+            alert("Please enter a valid email address.");
+            return;
+          }
+
+          if (selectedServices.size === 0) {
+            alert("Please complete all previous steps.");
+            return;
+          }
+          if (!selectedBudget || !selectedTimeline) {
+            alert("Please complete project details in step 2.");
+            return;
+          }
+
+          document.getElementById("step-3").style.display = "none";
+          const successEl = document.getElementById("step-success");
+          successEl.style.display = "block";
+          successEl.style.animation = "none";
+          requestAnimationFrame(() => {
+            successEl.style.animation = "fadeUp 0.5s ease both";
+          });
+          for (let i = 1; i <= 4; i++) {
+            const dot = document.getElementById("dot-" + i);
+            const lbl = document.getElementById("lbl-" + i);
+            if (dot) {
+              dot.classList.remove("active", "done", "pending");
+              dot.classList.add("done");
+              dot.innerHTML =
+                '<i class="fa-solid fa-check" style="font-size:0.8rem"></i>';
+            }
+            if (lbl) {
+              lbl.classList.remove("active", "done", "pending");
+              lbl.classList.add("done");
+            }
+            const line = document.getElementById("line-" + (i < 4 ? i : 3));
+            if (line) line.classList.add("done");
+          }
+        };
+      });
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        --primary: #2563eb;
+        --primary-dark: #1d4ed8;
+        --accent: #3b82f6;
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --surface-2: #f1f5f9;
+        --text: #0f172a;
+        --muted: #64748b;
+        --border: #e2e8f0;
+        --border-light: #cbd5e1;
+        --nav-bg: rgba(248, 250, 252, 0.96);
+        --glow: rgba(37, 99, 235, 0.2);
+        --font-heading: "Montserrat", serif;
+        --font-body: "Merriweather", sans-serif;
+        --radius-md: 1rem;
+        --radius-lg: 1.5rem;
+        --radius-xl: 2rem;
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+        --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 20px 64px rgba(0, 0, 0, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        font-family: var(--font-body);
+        background: var(--bg);
+        color: var(--text);
+        overflow-x: hidden;
+        min-height: 100vh;
+        line-height: 1.72;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: var(--font-heading);
+        line-height: 1.15;
+        letter-spacing: -0.03em;
+        color: var(--text);
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      button {
+        cursor: pointer;
+        font-family: var(--font-body);
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse 70% 55% at 15% 5%,
+            rgba(37, 99, 235, 0.05),
+            transparent
+          ),
+          radial-gradient(
+            ellipse 55% 45% at 85% 85%,
+            rgba(59, 130, 246, 0.04),
+            transparent
+          );
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      body > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* NAVBAR */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 999;
+        background: var(--nav-bg);
+        backdrop-filter: blur(28px);
+        -webkit-backdrop-filter: blur(28px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-logo {
+        font-family: var(--font-heading);
+        font-size: clamp(1.2rem, 4vw, 1.5rem);
+        font-weight: 900;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .nav-link {
+        color: var(--muted);
+        font-weight: 600;
+        font-size: clamp(0.75rem, 2vw, 0.88rem);
+        transition: color 0.2s;
+        font-family: var(--font-body);
+      }
+
+      .nav-link:hover {
+        color: var(--primary);
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 clamp(1rem, 4vw, 1.5rem);
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: linear-gradient(135deg, var(--primary), #d4a820);
+        color: #ffffff;
+        font-weight: 800;
+        font-size: clamp(0.85rem, 2vw, 0.93rem);
+        padding: clamp(0.8rem, 2vw, 0.95rem) clamp(1.5rem, 4vw, 2.4rem);
+        border-radius: 9999px;
+        border: none;
+        cursor: pointer;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        box-shadow: 0 6px 30px rgba(201, 168, 76, 0.4);
+        text-decoration: none;
+        font-family: var(--font-body);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 16px 50px rgba(201, 168, 76, 0.55);
+      }
+
+      .btn-primary:active {
+        transform: translateY(-1px) scale(0.98);
+      }
+
+      .gradient-text {
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      /* STEP INDICATOR */
+      .step-indicator {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        margin-bottom: clamp(1.5rem, 4vw, 3rem);
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+      }
+
+      .step-indicator::-webkit-scrollbar {
+        height: 4px;
+      }
+
+      .step-indicator::-webkit-scrollbar-track {
+        background: var(--border);
+        border-radius: 2px;
+      }
+
+      .step-indicator::-webkit-scrollbar-thumb {
+        background: var(--primary);
+        border-radius: 2px;
+      }
+
+      .step-dot {
+        width: clamp(32px, 8vw, 40px);
+        height: clamp(32px, 8vw, 40px);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        font-size: clamp(0.7rem, 2vw, 0.9rem);
+        font-family: var(--font-heading);
+        flex-shrink: 0;
+        transition: all 0.3s;
+        position: relative;
+        z-index: 2;
+      }
+
+      .step-dot.active {
+        background: linear-gradient(135deg, var(--primary), #d4a820);
+        color: #ffffff;
+        box-shadow: 0 6px 20px var(--glow);
+      }
+
+      .step-dot.done {
+        background: rgba(201, 168, 76, 0.2);
+        color: var(--primary);
+        border: 2px solid var(--primary);
+      }
+
+      .step-dot.pending {
+        background: var(--surface);
+        border: 2px solid var(--border);
+        color: var(--muted);
+      }
+
+      .step-line {
+        flex: 1;
+        height: 2px;
+        background: var(--border);
+        position: relative;
+        margin: 0;
+        min-width: clamp(20px, 8vw, 60px);
+      }
+
+      .step-line.done {
+        background: linear-gradient(90deg, var(--primary), var(--accent));
+      }
+
+      .step-label {
+        font-size: clamp(0.6rem, 1.5vw, 0.72rem);
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        margin-top: 0.5rem;
+        text-align: center;
+        font-family: var(--font-body);
+        white-space: nowrap;
+      }
+
+      .step-label.active {
+        color: var(--primary);
+      }
+
+      .step-label.done {
+        color: var(--muted);
+      }
+
+      .step-label.pending {
+        color: var(--muted);
+      }
+
+      /* FORM */
+      .form-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xl);
+        padding: clamp(1.5rem, 5vw, 3rem);
+        position: relative;
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .form-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--primary), var(--accent));
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        margin-bottom: clamp(1rem, 3vw, 1.5rem);
+      }
+
+      .form-label {
+        font-size: clamp(0.75rem, 2vw, 0.83rem);
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: 0.02em;
+        font-family: var(--font-body);
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="tel"],
+      input[type="url"],
+      textarea,
+      select {
+        background: var(--bg);
+        border: 1.5px solid var(--border);
+        color: var(--text);
+        border-radius: var(--radius-md);
+        padding: clamp(0.75rem, 2vw, 0.9rem) clamp(0.9rem, 2vw, 1.2rem);
+        width: 100%;
+        font-family: var(--font-body);
+        font-size: clamp(0.85rem, 2vw, 0.93rem);
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+        outline: none;
+      }
+
+      input:focus,
+      textarea:focus,
+      select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(201, 168, 76, 0.1);
+      }
+
+      input::placeholder,
+      textarea::placeholder {
+        color: var(--muted);
+      }
+
+      select option {
+        background: var(--surface);
+        color: var(--text);
+      }
+
+      /* SERVICE SELECTOR */
+      .service-option {
+        background: var(--bg);
+        border: 2px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: clamp(1rem, 3vw, 1.5rem);
+        cursor: pointer;
+        transition: all 0.25s;
+        display: flex;
+        align-items: flex-start;
+        gap: clamp(0.75rem, 2vw, 1rem);
+      }
+
+      .service-option:hover {
+        border-color: rgba(201, 168, 76, 0.4);
+        background: rgba(201, 168, 76, 0.04);
+        transform: translateY(-2px);
+      }
+
+      .service-option.selected {
+        border-color: var(--primary);
+        background: rgba(201, 168, 76, 0.06);
+        box-shadow: 0 0 0 1px rgba(201, 168, 76, 0.15);
+      }
+
+      .service-option .so-icon {
+        width: clamp(40px, 10vw, 44px);
+        height: clamp(40px, 10vw, 44px);
+        background: rgba(201, 168, 76, 0.1);
+        border-radius: var(--radius-md);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary);
+        font-size: clamp(0.9rem, 2vw, 1.1rem);
+        flex-shrink: 0;
+      }
+
+      .service-option.selected .so-icon {
+        background: var(--primary);
+        color: #ffffff;
+      }
+
+      .service-option .check-indicator {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: 2px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-left: auto;
+        transition: all 0.25s;
+      }
+
+      .service-option.selected .check-indicator {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: #ffffff;
+      }
+
+      /* BUDGET OPTION */
+      .budget-option {
+        background: var(--bg);
+        border: 2px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: clamp(0.8rem, 2vw, 1rem) clamp(1rem, 2vw, 1.5rem);
+        cursor: pointer;
+        transition: all 0.25s;
+        text-align: center;
+        font-weight: 700;
+        font-size: clamp(0.8rem, 2vw, 0.9rem);
+        font-family: var(--font-body);
+      }
+
+      .budget-option:hover {
+        border-color: rgba(201, 168, 76, 0.4);
+        background: rgba(201, 168, 76, 0.02);
+      }
+
+      .budget-option.selected {
+        border-color: var(--primary);
+        background: rgba(201, 168, 76, 0.06);
+        color: var(--primary);
+      }
+
+      /* TIMELINE */
+      .timeline-option {
+        background: var(--bg);
+        border: 2px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: clamp(0.8rem, 2vw, 1rem);
+        cursor: pointer;
+        transition: all 0.25s;
+        display: flex;
+        align-items: center;
+        gap: clamp(0.5rem, 2vw, 0.75rem);
+        font-family: var(--font-body);
+      }
+
+      .timeline-option:hover {
+        border-color: rgba(201, 168, 76, 0.4);
+        background: rgba(201, 168, 76, 0.02);
+      }
+
+      .timeline-option.selected {
+        border-color: var(--primary);
+        background: rgba(201, 168, 76, 0.06);
+      }
+
+      /* SUCCESS */
+      .success-card {
+        background: var(--surface);
+        border: 1px solid rgba(201, 168, 76, 0.3);
+        border-radius: var(--radius-xl);
+        padding: clamp(2rem, 5vw, 4rem);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        display: none;
+      }
+
+      .success-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary), var(--accent));
+      }
+
+      /* SIDE CARD */
+      .side-info-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: clamp(1.5rem, 4vw, 2rem);
+        margin-bottom: clamp(1rem, 3vw, 1.5rem);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .side-info-card h4 {
+        font-size: clamp(0.85rem, 2vw, 0.95rem);
+        font-weight: 800;
+        margin-bottom: clamp(0.75rem, 2vw, 1rem);
+      }
+
+      .mini-check {
+        display: flex;
+        align-items: center;
+        gap: clamp(0.4rem, 2vw, 0.6rem);
+        font-size: clamp(0.8rem, 2vw, 0.88rem);
+        color: var(--muted);
+        margin-bottom: clamp(0.4rem, 2vw, 0.6rem);
+      }
+
+      .mini-check i {
+        color: var(--primary);
+        flex-shrink: 0;
+        font-size: clamp(0.7rem, 2vw, 0.8rem);
+      }
+
+      /* TESTIMONIAL MINI */
+      .testimonial-mini {
+        background: #f1f5f9;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: clamp(1rem, 3vw, 1.5rem);
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes scaleIn {
+        from {
+          transform: scale(0.8);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      .fade-in-up {
+        animation: fadeUp 0.5s ease both;
+      }
+
+      /* MOBILE RESPONSIVE */
+      @media (max-width: 768px) {
+        section {
+          padding: clamp(2rem, 5vw, 5rem) 0;
+        }
+
+        .grid-2 {
+          grid-template-columns: 1fr !important;
+          gap: clamp(1.5rem, 4vw, 3rem) !important;
+        }
+
+        .form-card {
+          padding: clamp(1.25rem, 4vw, 2rem);
+        }
+
+        .service-grid {
+          grid-template-columns: 1fr !important;
+        }
+
+        .budget-grid {
+          grid-template-columns: repeat(2, 1fr) !important;
+          gap: 0.5rem !important;
+        }
+
+        .timeline-grid {
+          grid-template-columns: 1fr !important;
+        }
+
+        .side-sticky {
+          position: static !important;
+          top: auto !important;
+        }
+      }
+
+      @media (max-width: 640px) {
+        nav > .container {
+          padding: clamp(0.5rem, 3vw, 1rem);
+        }
+
+        .nav-logo {
+          font-size: 1.1rem;
+        }
+
+        .nav-link {
+          font-size: 0.75rem;
+        }
+
+        h1 {
+          font-size: clamp(1.5rem, 5vw, 2rem) !important;
+        }
+
+        h3 {
+          font-size: clamp(1rem, 4vw, 1.3rem) !important;
+        }
+
+        .form-card {
+          padding: clamp(1rem, 3vw, 1.5rem);
+          border-radius: var(--radius-lg);
+        }
+
+        .budget-grid {
+          grid-template-columns: 1fr !important;
+          gap: 0.5rem !important;
+        }
+
+        .budget-option {
+          padding: 0.7rem 1rem;
+          font-size: 0.8rem;
+        }
+
+        .timeline-option {
+          padding: 0.75rem;
+          font-size: 0.8rem;
+        }
+
+        .timeline-option div {
+          display: none;
+        }
+
+        .timeline-option i {
+          font-size: 1.2rem;
+        }
+
+        .btn-primary {
+          width: 100%;
+          justify-content: center;
+          padding: 0.9rem 1.5rem;
+          font-size: 0.9rem;
+        }
+
+        .button-group {
+          flex-direction: column !important;
+          gap: 0.75rem !important;
+        }
+
+        .button-group button {
+          width: 100%;
+        }
+      }
+
+      @media (max-width: 480px) {
+        body {
+          font-size: 0.95rem;
+        }
+
+        .container {
+          padding: 0 clamp(0.75rem, 3vw, 1rem);
+        }
+
+        nav > .container {
+          padding: 0.5rem clamp(0.75rem, 3vw, 1rem);
+        }
+
+        .nav-logo {
+          font-size: 1rem;
+        }
+
+        .nav-link {
+          font-size: 0.7rem;
+        }
+
+        h1 {
+          font-size: clamp(1.3rem, 4vw, 1.8rem) !important;
+          margin-bottom: 0.75rem !important;
+        }
+
+        h2 {
+          font-size: clamp(1.2rem, 4vw, 1.8rem) !important;
+        }
+
+        h3 {
+          font-size: clamp(0.95rem, 3vw, 1.2rem) !important;
+        }
+
+        h4 {
+          font-size: clamp(0.8rem, 2vw, 0.95rem) !important;
+        }
+
+        p {
+          font-size: clamp(0.85rem, 2vw, 0.95rem) !important;
+        }
+
+        .form-card {
+          padding: 1rem;
+          border-radius: var(--radius-lg);
+        }
+
+        .form-group {
+          margin-bottom: 1rem;
+        }
+
+        input,
+        textarea,
+        select {
+          padding: 0.7rem 1rem;
+          font-size: 0.9rem;
+        }
+
+        .service-option {
+          padding: 1rem;
+          gap: 0.75rem;
+        }
+
+        .service-grid {
+          grid-template-columns: 1fr !important;
+          gap: 0.75rem !important;
+        }
+
+        .budget-grid {
+          grid-template-columns: 1fr !important;
+          gap: 0.5rem !important;
+        }
+
+        .timeline-grid {
+          grid-template-columns: 1fr !important;
+          gap: 0.5rem !important;
+        }
+
+        .timeline-option {
+          padding: 0.75rem;
+          justify-content: center;
+        }
+
+        .timeline-option div {
+          display: none;
+        }
+
+        .btn-primary {
+          padding: 0.85rem 1.2rem;
+          font-size: 0.85rem;
+        }
+
+        .button-group {
+          flex-direction: column !important;
+          gap: 0.5rem !important;
+        }
+
+        .button-group button {
+          width: 100%;
+          padding: 0.85rem 1rem;
+        }
+
+        .side-info-card {
+          padding: 1.25rem;
+          margin-bottom: 1rem;
+        }
+
+        .testimonial-mini {
+          padding: 1rem;
+        }
+
+        .step-dot {
+          width: 32px;
+          height: 32px;
+          font-size: 0.75rem;
+        }
+
+        .step-label {
+          font-size: 0.6rem;
+          margin-top: 0.3rem;
+        }
+      }
+
+      /* LANDSCAPE MODE */
+      @media (max-height: 600px) and (orientation: landscape) {
+        section {
+          padding: 1.5rem 0;
+        }
+
+        .form-card {
+          padding: 1rem;
+        }
+
+        h1 {
+          font-size: 1.5rem !important;
+          margin-bottom: 0.5rem !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div
+        class="container"
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: clamp(0.75rem, 2vw, 1rem) clamp(1rem, 4vw, 1.5rem);
+          gap: 1rem;
+        "
+      >
+        <a href="index.html" class="nav-logo"
+          >NexForge<span style="color: var(--primary)">.</span></a
+        >
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            gap: clamp(1rem, 3vw, 2rem);
+          "
+        >
+          <a href="index.html" class="nav-link">← Back to Home</a>
+          <a href="contact.html" class="nav-link" style="display: none"
+            >Need help?
+            <span style="color: var(--primary); margin-left: 0.3rem"
+              >Contact us</span
+            ></a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <section style="padding: clamp(3rem, 8vw, 5rem) 0">
+      <div class="container">
+        <div
+          style="
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: clamp(2rem, 5vw, 3rem);
+            align-items: start;
+          "
+          class="grid-2"
+        >
+          <!-- LEFT: FORM -->
+          <div>
+            <!-- Header -->
+            <div style="margin-bottom: clamp(1.5rem, 4vw, 2.5rem)">
+              <span
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 0.5rem;
+                  font-size: clamp(0.65rem, 1.5vw, 0.75rem);
+                  font-weight: 700;
+                  letter-spacing: 0.14em;
+                  text-transform: uppercase;
+                  color: var(--primary);
+                  background: rgba(201, 168, 76, 0.08);
+                  border: 1px solid rgba(201, 168, 76, 0.22);
+                  padding: clamp(0.3rem, 1vw, 0.38rem)
+                    clamp(0.8rem, 2vw, 1.1rem);
+                  border-radius: 9999px;
+                  margin-bottom: clamp(0.75rem, 2vw, 1rem);
+                  white-space: nowrap;
+                "
+              >
+                <i class="fa-solid fa-rocket" style="font-size: 0.7rem"></i>
+                Start Your Project
+              </span>
+              <h1
+                style="
+                  font-size: clamp(1.8rem, 5vw, 3rem);
+                  font-weight: 900;
+                  margin-bottom: clamp(0.75rem, 2vw, 1rem);
+                  line-height: 1.2;
+                "
+              >
+                Let's Build Something <span class="gradient-text">Great</span>
+              </h1>
+              <p
+                style="
+                  color: var(--muted);
+                  font-size: clamp(0.9rem, 2vw, 1rem);
+                  line-height: 1.75;
+                  max-width: 500px;
+                "
+              >
+                Tell us about your project. We'll review it within 24 hours and
+                schedule a free discovery call to map your path forward.
+              </p>
+            </div>
+
+            <!-- Step Indicators -->
+            <div style="margin-bottom: clamp(1.5rem, 4vw, 2.5rem)">
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  flex-wrap: wrap;
+                  gap: 0.5rem;
+                "
+                id="step-indicators"
+              >
+                <div
+                  style="
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                  "
+                >
+                  <div class="step-dot active" id="dot-1">1</div>
+                  <span class="step-label active" id="lbl-1">Project</span>
+                </div>
+                <div class="step-line" id="line-1"></div>
+                <div
+                  style="
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                  "
+                >
+                  <div class="step-dot pending" id="dot-2">2</div>
+                  <span class="step-label pending" id="lbl-2">Details</span>
+                </div>
+                <div class="step-line" id="line-2"></div>
+                <div
+                  style="
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                  "
+                >
+                  <div class="step-dot pending" id="dot-3">3</div>
+                  <span class="step-label pending" id="lbl-3">Contact</span>
+                </div>
+                <div class="step-line" id="line-3"></div>
+                <div
+                  style="
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                  "
+                >
+                  <div class="step-dot pending" id="dot-4">
+                    <i class="fa-solid fa-check" style="font-size: 0.8rem"></i>
+                  </div>
+                  <span class="step-label pending" id="lbl-4">Confirm</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 1 -->
+            <div class="form-card fade-in-up" id="step-1">
+              <h3
+                style="
+                  font-size: clamp(1.1rem, 3vw, 1.3rem);
+                  font-weight: 800;
+                  margin-bottom: clamp(0.4rem, 2vw, 0.5rem);
+                "
+              >
+                What are you building?
+              </h3>
+              <p
+                style="
+                  color: var(--muted);
+                  font-size: clamp(0.85rem, 2vw, 0.9rem);
+                  margin-bottom: clamp(1.5rem, 3vw, 2rem);
+                "
+              >
+                Select all that apply — we handle multi-service projects.
+              </p>
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: 1fr 1fr;
+                  gap: clamp(0.75rem, 2vw, 1rem);
+                  margin-bottom: clamp(1.5rem, 3vw, 2rem);
+                "
+                class="service-grid"
+              >
+                <div
+                  class="service-option"
+                  onclick="toggleService(this, 'website')"
+                >
+                  <div class="so-icon"><i class="fa-solid fa-globe"></i></div>
+                  <div style="flex: 1">
+                    <div
+                      style="
+                        font-weight: 800;
+                        font-size: clamp(0.85rem, 2vw, 0.95rem);
+                        margin-bottom: 0.2rem;
+                      "
+                    >
+                      Website
+                    </div>
+                    <div
+                      style="
+                        color: var(--muted);
+                        font-size: clamp(0.75rem, 1.5vw, 0.82rem);
+                      "
+                    >
+                      Corporate, landing, portfolio
+                    </div>
+                  </div>
+                  <div class="check-indicator">
+                    <i
+                      class="fa-solid fa-check"
+                      style="font-size: 0.7rem; display: none"
+                    ></i>
+                  </div>
+                </div>
+                <div
+                  class="service-option"
+                  onclick="toggleService(this, 'saas')"
+                >
+                  <div class="so-icon"><i class="fa-solid fa-cloud"></i></div>
+                  <div style="flex: 1">
+                    <div
+                      style="
+                        font-weight: 800;
+                        font-size: clamp(0.85rem, 2vw, 0.95rem);
+                        margin-bottom: 0.2rem;
+                      "
+                    >
+                      SaaS Product
+                    </div>
+                    <div
+                      style="
+                        color: var(--muted);
+                        font-size: clamp(0.75rem, 1.5vw, 0.82rem);
+                      "
+                    >
+                      Subscription platform, MVP
+                    </div>
+                  </div>
+                  <div class="check-indicator">
+                    <i
+                      class="fa-solid fa-check"
+                      style="font-size: 0.7rem; display: none"
+                    ></i>
+                  </div>
+                </div>
+                <div
+                  class="service-option"
+                  onclick="toggleService(this, 'ecommerce')"
+                >
+                  <div class="so-icon">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                  </div>
+                  <div style="flex: 1">
+                    <div
+                      style="
+                        font-weight: 800;
+                        font-size: clamp(0.85rem, 2vw, 0.95rem);
+                        margin-bottom: 0.2rem;
+                      "
+                    >
+                      E-commerce Store
+                    </div>
+                    <div
+                      style="
+                        color: var(--muted);
+                        font-size: clamp(0.75rem, 1.5vw, 0.82rem);
+                      "
+                    >
+                      Headless, Shopify, custom
+                    </div>
+                  </div>
+                  <div class="check-indicator">
+                    <i
+                      class="fa-solid fa-check"
+                      style="font-size: 0.7rem; display: none"
+                    ></i>
+                  </div>
+                </div>
+                <div
+                  class="service-option"
+                  onclick="toggleService(this, 'mobile')"
+                >
+                  <div class="so-icon">
+                    <i class="fa-solid fa-mobile-screen"></i>
+                  </div>
+                  <div style="flex: 1">
+                    <div
+                      style="
+                        font-weight: 800;
+                        font-size: clamp(0.85rem, 2vw, 0.95rem);
+                        margin-bottom: 0.2rem;
+                      "
+                    >
+                      Mobile App
+                    </div>
+                    <div
+                      style="
+                        color: var(--muted);
+                        font-size: clamp(0.75rem, 1.5vw, 0.82rem);
+                      "
+                    >
+                      iOS, Android, PWA
+                    </div>
+                  </div>
+                  <div class="check-indicator">
+                    <i
+                      class="fa-solid fa-check"
+                      style="font-size: 0.7rem; display: none"
+                    ></i>
+                  </div>
+                </div>
+                <div
+                  class="service-option"
+                  onclick="toggleService(this, 'redesign')"
+                >
+                  <div class="so-icon">
+                    <i class="fa-solid fa-paint-roller"></i>
+                  </div>
+                  <div style="flex: 1">
+                    <div
+                      style="
+                        font-weight: 800;
+                        font-size: clamp(0.85rem, 2vw, 0.95rem);
+                        margin-bottom: 0.2rem;
+                      "
+                    >
+                      Redesign / Revamp
+                    </div>
+                    <div
+                      style="
+                        color: var(--muted);
+                        font-size: clamp(0.75rem, 1.5vw, 0.82rem);
+                      "
+                    >
+                      Existing site or product
+                    </div>
+                  </div>
+                  <div class="check-indicator">
+                    <i
+                      class="fa-solid fa-check"
+                      style="font-size: 0.7rem; display: none"
+                    ></i>
+                  </div>
+                </div>
+                <div
+                  class="service-option"
+                  onclick="toggleService(this, 'other')"
+                >
+                  <div class="so-icon">
+                    <i class="fa-solid fa-ellipsis"></i>
+                  </div>
+                  <div style="flex: 1">
+                    <div
+                      style="
+                        font-weight: 800;
+                        font-size: clamp(0.85rem, 2vw, 0.95rem);
+                        margin-bottom: 0.2rem;
+                      "
+                    >
+                      Something Else
+                    </div>
+                    <div
+                      style="
+                        color: var(--muted);
+                        font-size: clamp(0.75rem, 1.5vw, 0.82rem);
+                      "
+                    >
+                      API, integration, etc.
+                    </div>
+                  </div>
+                  <div class="check-indicator">
+                    <i
+                      class="fa-solid fa-check"
+                      style="font-size: 0.7rem; display: none"
+                    ></i>
+                  </div>
+                </div>
+              </div>
+              <button
+                onclick="goStep(2)"
+                class="btn-primary"
+                style="
+                  width: 100%;
+                  justify-content: center;
+                  font-size: clamp(0.9rem, 2vw, 1rem);
+                  padding: clamp(0.85rem, 2vw, 1.1rem);
+                "
+              >
+                Continue <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="form-card fade-in-up" id="step-2" style="display: none">
+              <h3
+                style="
+                  font-size: clamp(1.1rem, 3vw, 1.3rem);
+                  font-weight: 800;
+                  margin-bottom: clamp(0.4rem, 2vw, 0.5rem);
+                "
+              >
+                Tell us more
+              </h3>
+              <p
+                style="
+                  color: var(--muted);
+                  font-size: clamp(0.85rem, 2vw, 0.9rem);
+                  margin-bottom: clamp(1.5rem, 3vw, 2rem);
+                "
+              >
+                Help us understand the scope and timeline so we can prepare the
+                right team.
+              </p>
+
+              <div class="form-group">
+                <label class="form-label">Project Name / Company</label>
+                <input
+                  type="text"
+                  id="project-name"
+                  placeholder="e.g. Acme Corp Website"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Project Description</label>
+                <textarea
+                  id="project-desc"
+                  rows="4"
+                  placeholder="Describe what you're building, who it's for, and any specific features you need..."
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Budget Range (KSH)</label>
+                <div
+                  style="
+                    display: grid;
+                    grid-template-columns: repeat(3, 1fr);
+                    gap: clamp(0.5rem, 2vw, 0.75rem);
+                    margin-top: 0.25rem;
+                  "
+                  class="budget-grid"
+                >
+                  <div
+                    class="budget-option"
+                    onclick="selectBudget(this, 'below-30k')"
+                  >
+                    Below 30k
+                  </div>
+                  <div
+                    class="budget-option"
+                    onclick="selectBudget(this, '30k-50k')"
+                  >
+                    30k–50k
+                  </div>
+                  <div
+                    class="budget-option"
+                    onclick="selectBudget(this, '50k-70k')"
+                  >
+                    50k–70k
+                  </div>
+                  <div
+                    class="budget-option"
+                    onclick="selectBudget(this, '70k-90k')"
+                  >
+                    70k–90k
+                  </div>
+                  <div
+                    class="budget-option"
+                    onclick="selectBudget(this, '90k-110k')"
+                  >
+                    90k–110k
+                  </div>
+                  <div
+                    class="budget-option"
+                    onclick="selectBudget(this, 'unsure')"
+                  >
+                    Not Sure
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Ideal Timeline</label>
+                <div
+                  style="
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: clamp(0.5rem, 2vw, 0.75rem);
+                    margin-top: 0.25rem;
+                  "
+                  class="timeline-grid"
+                >
+                  <div
+                    class="timeline-option"
+                    onclick="selectTimeline(this, 'asap')"
+                  >
+                    <i
+                      class="fa-solid fa-bolt"
+                      style="color: var(--primary)"
+                    ></i>
+                    <div>
+                      <div
+                        style="
+                          font-weight: 700;
+                          font-size: clamp(0.8rem, 2vw, 0.9rem);
+                        "
+                      >
+                        ASAP
+                      </div>
+                      <div
+                        style="
+                          color: var(--muted);
+                          font-size: clamp(0.7rem, 1.5vw, 0.78rem);
+                        "
+                      >
+                        Let's move fast
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="timeline-option"
+                    onclick="selectTimeline(this, '1-2mo')"
+                  >
+                    <i
+                      class="fa-solid fa-clock"
+                      style="color: var(--primary)"
+                    ></i>
+                    <div>
+                      <div
+                        style="
+                          font-weight: 700;
+                          font-size: clamp(0.8rem, 2vw, 0.9rem);
+                        "
+                      >
+                        1–2 months
+                      </div>
+                      <div
+                        style="
+                          color: var(--muted);
+                          font-size: clamp(0.7rem, 1.5vw, 0.78rem);
+                        "
+                      >
+                        Standard pace
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="timeline-option"
+                    onclick="selectTimeline(this, '3-6mo')"
+                  >
+                    <i
+                      class="fa-solid fa-calendar"
+                      style="color: var(--primary)"
+                    ></i>
+                    <div>
+                      <div
+                        style="
+                          font-weight: 700;
+                          font-size: clamp(0.8rem, 2vw, 0.9rem);
+                        "
+                      >
+                        3–6 months
+                      </div>
+                      <div
+                        style="
+                          color: var(--muted);
+                          font-size: clamp(0.7rem, 1.5vw, 0.78rem);
+                        "
+                      >
+                        Larger project
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="timeline-option"
+                    onclick="selectTimeline(this, 'flexible')"
+                  >
+                    <i
+                      class="fa-solid fa-leaf"
+                      style="color: var(--primary)"
+                    ></i>
+                    <div>
+                      <div
+                        style="
+                          font-weight: 700;
+                          font-size: clamp(0.8rem, 2vw, 0.9rem);
+                        "
+                      >
+                        Flexible
+                      </div>
+                      <div
+                        style="
+                          color: var(--muted);
+                          font-size: clamp(0.7rem, 1.5vw, 0.78rem);
+                        "
+                      >
+                        Quality over speed
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                style="
+                  display: flex;
+                  gap: clamp(0.5rem, 2vw, 1rem);
+                  margin-top: clamp(1.5rem, 3vw, 2rem);
+                "
+                class="button-group"
+              >
+                <button
+                  onclick="goStep(1)"
+                  style="
+                    flex: 1;
+                    padding: clamp(0.8rem, 2vw, 1rem);
+                    border-radius: 9999px;
+                    border: 2px solid var(--border);
+                    background: transparent;
+                    color: var(--muted);
+                    font-weight: 700;
+                    font-family: var(--font-body);
+                    cursor: pointer;
+                    transition: all 0.2s;
+                    font-size: clamp(0.85rem, 2vw, 0.9rem);
+                  "
+                  onmouseover="this.style.borderColor = 'var(--primary)'"
+                  onmouseout="this.style.borderColor = 'var(--border)'"
+                >
+                  ← Back
+                </button>
+                <button
+                  onclick="goStep(3)"
+                  class="btn-primary"
+                  style="
+                    flex: 2;
+                    justify-content: center;
+                    font-size: clamp(0.9rem, 2vw, 1rem);
+                    padding: clamp(0.8rem, 2vw, 1.1rem);
+                  "
+                >
+                  Continue <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="form-card fade-in-up" id="step-3" style="display: none">
+              <h3
+                style="
+                  font-size: clamp(1.1rem, 3vw, 1.3rem);
+                  font-weight: 800;
+                  margin-bottom: clamp(0.4rem, 2vw, 0.5rem);
+                "
+              >
+                Your contact details
+              </h3>
+              <p
+                style="
+                  color: var(--muted);
+                  font-size: clamp(0.85rem, 2vw, 0.9rem);
+                  margin-bottom: clamp(1.5rem, 3vw, 2rem);
+                "
+              >
+                We'll use this to send your proposal and schedule the discovery
+                call.
+              </p>
+
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: 1fr 1fr;
+                  gap: clamp(1rem, 2vw, 1.25rem);
+                "
+                class="grid-2"
+              >
+                <div class="form-group" style="margin-bottom: 0">
+                  <label class="form-label">First Name *</label>
+                  <input type="text" id="fname" placeholder="Jane" />
+                </div>
+                <div class="form-group" style="margin-bottom: 0">
+                  <label class="form-label">Last Name *</label>
+                  <input type="text" id="lname" placeholder="Doe" />
+                </div>
+              </div>
+
+              <div
+                class="form-group"
+                style="margin-top: clamp(1rem, 2vw, 1.25rem)"
+              >
+                <label class="form-label">Work Email *</label>
+                <input type="email" id="email" placeholder="jane@company.com" />
+              </div>
+
+              <div
+                style="
+                  display: flex;
+                  gap: clamp(0.5rem, 2vw, 1rem);
+                  margin-top: clamp(1.5rem, 3vw, 2rem);
+                "
+                class="button-group"
+              >
+                <button
+                  onclick="goStep(2)"
+                  style="
+                    flex: 1;
+                    padding: clamp(0.8rem, 2vw, 1rem);
+                    border-radius: 9999px;
+                    border: 2px solid var(--border);
+                    background: transparent;
+                    color: var(--muted);
+                    font-weight: 700;
+                    font-family: var(--font-body);
+                    cursor: pointer;
+                    transition: all 0.2s;
+                    font-size: clamp(0.85rem, 2vw, 0.9rem);
+                  "
+                  onmouseover="this.style.borderColor = 'var(--primary)'"
+                  onmouseout="this.style.borderColor = 'var(--border)'"
+                >
+                  ← Back
+                </button>
+                <button
+                  onclick="submitForm()"
+                  class="btn-primary"
+                  style="
+                    flex: 2;
+                    justify-content: center;
+                    font-size: clamp(0.9rem, 2vw, 1rem);
+                    padding: clamp(0.8rem, 2vw, 1.1rem);
+                  "
+                >
+                  Submit <i class="fa-solid fa-paper-plane"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- SUCCESS -->
+            <div
+              class="form-card"
+              id="step-success"
+              style="display: none; text-align: center"
+            >
+              <div
+                style="
+                  width: clamp(60px, 15vw, 80px);
+                  height: clamp(60px, 15vw, 80px);
+                  background: linear-gradient(135deg, var(--primary), #d4a820);
+                  border-radius: 50%;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  margin: 0 auto clamp(1rem, 2vw, 1.5rem);
+                  font-size: clamp(1.5rem, 4vw, 2rem);
+                  color: #ffffff;
+                  animation: scaleIn 0.5s ease both;
+                "
+              >
+                <i class="fa-solid fa-check"></i>
+              </div>
+              <h2
+                style="
+                  font-size: clamp(1.5rem, 4vw, 2rem);
+                  font-weight: 900;
+                  margin-bottom: clamp(0.5rem, 2vw, 0.75rem);
+                  font-family: var(--font-heading);
+                "
+              >
+                We've Got Your Brief!
+              </h2>
+              <p
+                style="
+                  color: var(--muted);
+                  line-height: 1.8;
+                  max-width: 440px;
+                  margin: 0 auto clamp(1.5rem, 3vw, 2rem);
+                  font-size: clamp(0.85rem, 2vw, 1rem);
+                "
+              >
+                Expect a personalised response from our team within
+                <strong style="color: var(--accent)">24 hours</strong>. We'll
+                review your brief and propose a free discovery call to discuss
+                everything in detail.
+              </p>
+              <div
+                style="
+                  background: #f1f5f9;
+                  border-radius: var(--radius-lg);
+                  padding: clamp(1rem, 3vw, 1.75rem);
+                  margin-bottom: clamp(1.5rem, 3vw, 2rem);
+                  text-align: left;
+                "
+              >
+                <h4
+                  style="
+                    font-size: clamp(0.75rem, 2vw, 0.88rem);
+                    font-weight: 800;
+                    margin-bottom: clamp(0.75rem, 2vw, 1rem);
+                    text-transform: uppercase;
+                    letter-spacing: 0.08em;
+                    color: var(--muted);
+                  "
+                >
+                  What happens next
+                </h4>
+                <div
+                  style="
+                    display: flex;
+                    flex-direction: column;
+                    gap: clamp(0.6rem, 2vw, 0.9rem);
+                  "
+                >
+                  <div
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: clamp(0.6rem, 2vw, 0.9rem);
+                    "
+                  >
+                    <div
+                      style="
+                        width: 28px;
+                        height: 28px;
+                        background: rgba(201, 168, 76, 0.15);
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-weight: 900;
+                        font-size: 0.78rem;
+                        color: var(--primary);
+                        flex-shrink: 0;
+                      "
+                    >
+                      1
+                    </div>
+                    <p
+                      style="
+                        color: var(--muted);
+                        font-size: clamp(0.8rem, 2vw, 0.9rem);
+                      "
+                    >
+                      We review your project brief thoroughly
+                    </p>
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: clamp(0.6rem, 2vw, 0.9rem);
+                    "
+                  >
+                    <div
+                      style="
+                        width: 28px;
+                        height: 28px;
+                        background: rgba(201, 168, 76, 0.15);
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-weight: 900;
+                        font-size: 0.78rem;
+                        color: var(--primary);
+                        flex-shrink: 0;
+                      "
+                    >
+                      2
+                    </div>
+                    <p
+                      style="
+                        color: var(--muted);
+                        font-size: clamp(0.8rem, 2vw, 0.9rem);
+                      "
+                    >
+                      We send you a personalised response with initial ideas
+                    </p>
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: clamp(0.6rem, 2vw, 0.9rem);
+                    "
+                  >
+                    <div
+                      style="
+                        width: 28px;
+                        height: 28px;
+                        background: rgba(201, 168, 76, 0.15);
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-weight: 900;
+                        font-size: 0.78rem;
+                        color: var(--primary);
+                        flex-shrink: 0;
+                      "
+                    >
+                      3
+                    </div>
+                    <p
+                      style="
+                        color: var(--muted);
+                        font-size: clamp(0.8rem, 2vw, 0.9rem);
+                      "
+                    >
+                      45-min free discovery call — no pitch, just conversation
+                    </p>
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: clamp(0.6rem, 2vw, 0.9rem);
+                    "
+                  >
+                    <div
+                      style="
+                        width: 28px;
+                        height: 28px;
+                        background: rgba(201, 168, 76, 0.15);
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-weight: 900;
+                        font-size: 0.78rem;
+                        color: var(--primary);
+                        flex-shrink: 0;
+                      "
+                    >
+                      4
+                    </div>
+                    <p
+                      style="
+                        color: var(--muted);
+                        font-size: clamp(0.8rem, 2vw, 0.9rem);
+                      "
+                    >
+                      Detailed proposal with timeline, pricing, and team
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <a
+                href="index.html"
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 0.5rem;
+                  color: var(--primary);
+                  font-weight: 700;
+                  font-size: clamp(0.85rem, 2vw, 0.9rem);
+                  font-family: var(--font-body);
+                  transition: color 0.2s;
+                "
+                onmouseover="this.style.color = 'var(--primary-dark)'"
+                onmouseout="this.style.color = 'var(--primary)'"
+                >← Back to Homepage</a
+              >
+            </div>
+          </div>
+          <!-- /LEFT -->
+
+          <!-- RIGHT: SIDEBAR -->
+          <div
+            style="position: sticky; top: clamp(80px, 10vw, 100px)"
+            class="side-sticky"
+          >
+            <div class="side-info-card">
+              <h4>What's included in your brief review?</h4>
+              <div class="mini-check">
+                <i class="fa-solid fa-check"></i
+                ><span>Free 45-min strategy session</span>
+              </div>
+              <div class="mini-check">
+                <i class="fa-solid fa-check"></i
+                ><span>Tailored proposal in 48 hours</span>
+              </div>
+              <div class="mini-check">
+                <i class="fa-solid fa-check"></i
+                ><span>Honest assessment of your project</span>
+              </div>
+              <div class="mini-check">
+                <i class="fa-solid fa-check"></i
+                ><span>Tech stack recommendations</span>
+              </div>
+              <div class="mini-check">
+                <i class="fa-solid fa-check"></i
+                ><span>No commitment required</span>
+              </div>
+            </div>
+
+            <!-- Mini testimonial -->
+            <div
+              class="testimonial-mini"
+              style="margin-bottom: clamp(1rem, 3vw, 1.5rem)"
+            >
+              <div
+                style="
+                  display: flex;
+                  gap: 2px;
+                  margin-bottom: clamp(0.5rem, 2vw, 0.75rem);
+                "
+              >
+                <i
+                  class="fa-solid fa-star"
+                  style="color: #f59e0b; font-size: clamp(0.6rem, 2vw, 0.75rem)"
+                ></i>
+                <i
+                  class="fa-solid fa-star"
+                  style="color: #f59e0b; font-size: clamp(0.6rem, 2vw, 0.75rem)"
+                ></i>
+                <i
+                  class="fa-solid fa-star"
+                  style="color: #f59e0b; font-size: clamp(0.6rem, 2vw, 0.75rem)"
+                ></i>
+                <i
+                  class="fa-solid fa-star"
+                  style="color: #f59e0b; font-size: clamp(0.6rem, 2vw, 0.75rem)"
+                ></i>
+                <i
+                  class="fa-solid fa-star"
+                  style="color: #f59e0b; font-size: clamp(0.6rem, 2vw, 0.75rem)"
+                ></i>
+              </div>
+              <p
+                style="
+                  color: var(--muted);
+                  font-size: clamp(0.8rem, 1.5vw, 0.88rem);
+                  line-height: 1.7;
+                  margin-bottom: clamp(0.75rem, 2vw, 1rem);
+                "
+              >
+                "The discovery call alone was worth it. They gave us a clear
+                roadmap before we'd even signed anything."
+              </p>
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: clamp(0.5rem, 2vw, 0.75rem);
+                "
+              >
+                <img
+                  src="https://i.pravatar.cc/40?img=32"
+                  style="
+                    width: clamp(32px, 8vw, 36px);
+                    height: clamp(32px, 8vw, 36px);
+                    border-radius: 50%;
+                    border: 2px solid rgba(201, 168, 76, 0.3);
+                  "
+                  alt=""
+                />
+                <div>
+                  <div
+                    style="
+                      font-weight: 800;
+                      font-size: clamp(0.75rem, 2vw, 0.83rem);
+                    "
+                  >
+                    Marcus T.
+                  </div>
+                  <div
+                    style="
+                      color: var(--muted);
+                      font-size: clamp(0.7rem, 1.5vw, 0.76rem);
+                    "
+                  >
+                    Founder, DataStack
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contact alternative -->
+            <div
+              style="
+                background: linear-gradient(
+                  135deg,
+                  rgba(201, 168, 76, 0.08),
+                  rgba(201, 168, 76, 0.03)
+                );
+                border: 1px solid rgba(201, 168, 76, 0.2);
+                border-radius: var(--radius-lg);
+                padding: clamp(1rem, 3vw, 1.5rem);
+                text-align: center;
+              "
+            >
+              <p
+                style="
+                  font-size: clamp(0.8rem, 2vw, 0.88rem);
+                  color: var(--muted);
+                  margin-bottom: clamp(0.5rem, 2vw, 0.75rem);
+                  line-height: 1.6;
+                "
+              >
+                Prefer to talk first?
+              </p>
+              <a
+                href="tel:+15550000000"
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 0.5rem;
+                  color: var(--primary);
+                  font-weight: 800;
+                  font-size: clamp(0.85rem, 2vw, 0.93rem);
+                  font-family: var(--font-body);
+                  transition: color 0.2s;
+                "
+                onmouseover="this.style.color = 'var(--primary-dark)'"
+                onmouseout="this.style.color = 'var(--primary)'"
+              >
+                <i class="fa-solid fa-phone"></i> +1 (555) 000-0000
+              </a>
+              <p
+                style="
+                  font-size: clamp(0.7rem, 1.5vw, 0.78rem);
+                  color: var(--muted);
+                  margin-top: clamp(0.3rem, 1vw, 0.5rem);
+                "
+              >
+                Mon–Fri, 9am–6pm EST
+              </p>
+            </div>
+          </div>
+          <!-- /RIGHT -->
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
